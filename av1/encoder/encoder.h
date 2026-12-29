@@ -1829,6 +1829,13 @@ typedef struct MultiThreadInfo {
   bool row_mt_enabled;
 
   /*!
+   * When set, disables row-mt for the next encode_frame_internal() call
+   * (automatically reset once consumed). Used during screen content trial
+   * encoding so row-mt=0 and row-mt=1 make the same SC decision.
+   */
+  bool disable_row_mt;
+
+  /*!
    * When set, indicates that multi-threading for bitstream packing is enabled.
    */
   bool pack_bs_mt_enabled;

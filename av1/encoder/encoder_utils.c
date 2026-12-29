@@ -1302,6 +1302,10 @@ void av1_determine_sc_tools_with_encoding(AV1_COMP *cpi, const int q_orig) {
 
     av1_set_variance_partition_thresholds(cpi, q_for_screen_content_quick_run,
                                           0);
+    // Disable row-mt during the quick screen content trial passes so that
+    // row-mt=0 and row-mt=1 (as well as single-thread) produce the exact same
+    // screen content decision.
+    cpi->mt_info.disable_row_mt = true;
     // transform / motion compensation build reconstruction frame
     av1_encode_frame(cpi);
     // Screen content decision

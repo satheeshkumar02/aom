@@ -1994,7 +1994,8 @@ void av1_encode_tiles_mt(AV1_COMP *cpi) {
   AV1_COMMON *const cm = &cpi->common;
   MultiThreadInfo *const mt_info = &cpi->mt_info;
   const int num_workers =
-      AOMMIN(mt_info->num_mod_workers[MOD_ENC], mt_info->num_workers);
+      AOMMIN(AOMMIN(mt_info->num_mod_workers[MOD_ENC], mt_info->num_workers),
+             cm->tiles.cols * cm->tiles.rows);
 
   assert(IMPLIES(cpi->tile_data == NULL, cpi->allocated_tiles == 0));
 #if CONFIG_MULTITHREAD

@@ -2793,7 +2793,11 @@ static inline void encode_frame_internal(AV1_COMP *cpi) {
     }
   }
 
-  if (oxcf->row_mt && (mt_info->num_mod_workers[MOD_ENC] > 1)) {
+  const bool disable_row_mt = mt_info->disable_row_mt;
+  mt_info->disable_row_mt = false;
+
+  if (oxcf->row_mt && !disable_row_mt &&
+      (mt_info->num_mod_workers[MOD_ENC] > 1)) {
     mt_info->row_mt_enabled = 1;
     enc_row_mt->sync_read_ptr = av1_row_mt_sync_read;
     enc_row_mt->sync_write_ptr = av1_row_mt_sync_write;
