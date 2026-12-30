@@ -10,6 +10,7 @@
  */
 
 #include <assert.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "aom/aomcx.h"
@@ -1182,6 +1183,9 @@ static void screen_content_tools_determination(
                                 ((psnr_diff / palette_ratio) > 2));
   const int is_sc_encoding_much_better =
       (psnr_diff_is_large || ratio_is_large || ratio_is_large_2);
+  printf("\nSC_VALUES %.6f %.6f %.6f %.6f %d %d %d\n", psnr[1].psnr[0],
+         psnr[0].psnr[0], psnr_diff, palette_ratio, psnr_diff_is_large,
+         ratio_is_large, ratio_is_large_2);
 
   if (is_sc_encoding_much_better) {
     // Use screen content tools, if we get coding gain.
